@@ -36,18 +36,31 @@ Pre-trained models come from:
 - [AINA](https://huggingface.co/projecte-aina/stt-ca-citrinet-512) (Catalan)
 - [NeonGeckoCom](https://huggingface.co/collections/neongeckocom/neon-stt-663ca3c1a55b063463cb0167) - `'en', 'es', 'fr', 'de', 'it', 'uk', 'nl', 'pt', 'ca'`
 
-Nvidia default models from the Nemo toolkit:
-- `"stt_en_jasper10x5dr"`
-- `"stt_en_quartznet15x5"`
-- `"QuartzNet15x5Base-En"`
-- `"stt_es_quartznet15x5"`
-- `"stt_fr_quartznet15x5"`
-- `"stt_ca_quartznet15x5"`
-- `"stt_de_quartznet15x5"`
-- `"stt_pl_quartznet15x5"`
-- `"stt_it_quartznet15x5"`
-- `"stt_ru_quartznet15x5"`
-- `"stt_zh_citrinet_512"`
+The default model of each language:
+
+| Language | Model |
+| :--- | :--- |
+| `en` | `stt_en_citrinet_512_gamma_0_25` |
+| `es` | `stt_es_citrinet_512_gamma_0_25` |
+| `ca` | `stt_ca_citrinet_512_gamma_0_25` |
+| `fr` | `stt_fr_citrinet_512_gamma_0_25` |
+| `de` | `stt_de_citrinet_512_gamma_0_25` |
+| `pl` | `stt_pl_fastconformer_hybrid_large_pc` |
+| `it` | `stt_it_citrinet_512_gamma_0_25` |
+| `ru` | `stt_ru_conformer_ctc_large` |
+| `zh` | `stt_zh_citrinet_1024_gamma_0_25` |
+| `nl` | `stt_nl_citrinet_512_gamma_0_25` |
+| `uk` | `stt_uk_citrinet_512_gamma_0_25` |
+| `pt` | `stt_pt_citrinet_512_gamma_0_25` |
+| `eu` | `stt_eu_conformer_ctc_large` |
+| `eo` | `stt_eo_conformer_ctc_large` |
+| `be` | `stt_be_conformer_ctc_large` |
+| `hr` | `stt_hr_conformer_ctc_large` |
+| `rw` | `stt_rw_conformer_ctc_large` |
+| `fa` | `stt_fa_fastconformer_hybrid_large` |
+| `ua` | `stt_ua_fastconformer_hybrid_large_pc` |
+
+`"model"` can also be a name that `EncDecCTCModel.list_available_models()` of NeMo gives.
 
 The plugin downloads external models on demand to `~/.local/share/nemo_stt_models`:
 
@@ -82,7 +95,7 @@ The plugin downloads external models on demand to `~/.local/share/nemo_stt_model
     "stt_it_conformer_ctc_large": "https://huggingface.co/nvidia/stt_it_conformer_ctc_large/resolve/main/stt_it_conformer_ctc_large.nemo",
     "stt_fr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_fr_conformer_ctc_large/resolve/main/stt_fr_conformer_ctc_large.nemo",
     "stt_de_conformer_ctc_large": "https://huggingface.co/nvidia/stt_de_conformer_ctc_large/resolve/main/stt_de_conformer_ctc_large.nemo",
-    "stt_hr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_be_conformer_ctc_large/resolve/main/stt_hr_conformer_ctc_large.nemo",
+    "stt_hr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_hr_conformer_ctc_large/resolve/main/stt_hr_conformer_ctc_large.nemo",
     "stt_be_conformer_ctc_large": "https://huggingface.co/nvidia/stt_be_conformer_ctc_large/resolve/main/stt_be_conformer_ctc_large.nemo",
     "stt_ru_conformer_ctc_large": "https://huggingface.co/nvidia/stt_ru_conformer_ctc_large/resolve/main/stt_ru_conformer_ctc_large.nemo",
     "stt_rw_conformer_ctc_large": "https://huggingface.co/nvidia/stt_rw_conformer_ctc_large/resolve/main/stt_rw_conformer_ctc_large.nemo",

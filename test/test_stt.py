@@ -1,5 +1,7 @@
 import inspect
 
+import pytest
+import requests
 from ovos_plugin_manager.templates.stt import STT
 
 from ovos_stt_plugin_nemo import LANG2MODEL, MODEL2URL, NemoSTT
@@ -39,3 +41,9 @@ def test_lang_model_maps():
 
 def test_download_is_static():
     assert isinstance(inspect.getattr_static(NemoSTT, "download"), staticmethod)
+
+
+@pytest.mark.parametrize("lang", LANG2MODEL)
+def test_the_default_model_of_a_language_can_be_downloaded(lang):
+    url = MODEL2URL[LANG2MODEL[lang]]
+    assert requests.head(url, allow_redirects=True, timeout=30).status_code == 200

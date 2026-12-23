@@ -113,9 +113,8 @@ class NemoSTT(STT):
                 model = self.download(model)
             elif not os.path.isfile(model):
                 raise FileNotFoundError(f"'model' file does not exist - {model}")
-            # the class used here doesnt matter, when restoring from file the correct one is loaded regardless
-            # no need to worry about EncDecRNNTBPEModel vs EncDecCTCModelBPE vs ....
-            self.asr_model = nemo_asr.models.EncDecCTCModelBPE.restore_from(model)
+            # NeMo takes the class that the file names, unless the calling class is a subclass of it
+            self.asr_model = nemo_asr.models.ASRModel.restore_from(model)
         else:
             self.asr_model = nemo_asr.models.EncDecCTCModel.from_pretrained(model_name=model)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.7a1](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/tree/0.2.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/compare/0.2.6a11...0.2.7a1)
+
+**Merged pull requests:**
+
+- fix: install and load again: speech recognition only, torch below 2.16, default models that exist [\#45](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.6a11](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/tree/0.2.6a11) (2026-09-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/compare/0.2.6a10...0.2.6a11)

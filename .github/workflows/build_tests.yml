@@ -10,6 +10,7 @@ jobs:
     uses: OpenVoiceOS/gh-automations/.github/workflows/build-tests.yml@dev
     secrets: inherit
     with:
-      python_versions: '["3.10", "3.11", "3.12", "3.13"]'
+      # 3.13: numba fails with the numpy release candidate that prereleases give
+      python_versions: '["3.10", "3.11", "3.12"]'
       install_extras: 'test'
       test_path: 'test'

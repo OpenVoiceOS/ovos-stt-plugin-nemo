@@ -25,7 +25,7 @@ The import of `ovos_stt_plugin_nemo` imports NeMo and reads the model list of Ne
 | `available_languages` | The set of language codes that have a default model. |
 | `download(url)` | A static method. It downloads a `.nemo` file and returns its path. |
 
-`execute` takes an `AudioData` object of ovos-plugin-manager. It writes the audio to a temporary WAV file and gives that file to NeMo. When NeMo returns a list of texts for the file, `execute` returns the first text.
+`execute` takes an `AudioData` object of ovos-plugin-manager. It writes the audio to a temporary WAV file and gives that file to NeMo. When the decoding settings of a model ask NeMo for a list of alternatives, `execute` returns the first NeMo `Hypothesis` object, not its text.
 
 The `language` argument does not change the model. One instance holds one model. To transcribe a second language, create a second instance. The plugin does not stream: it transcribes complete audio.
 

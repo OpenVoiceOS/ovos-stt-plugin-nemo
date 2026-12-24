@@ -107,9 +107,11 @@ The name `stt-ca-citrinet-512` points at a repository of projecte-aina that is n
 
 ## Downloads
 
-The plugin saves a downloaded file in `~/.local/share/nemo_stt_models`. If `XDG_DATA_HOME` holds an absolute path, the folder is `$XDG_DATA_HOME/nemo_stt_models`. The file name is the last part of the address. If that file exists, the plugin does not download it again.
+When NeMo lists the name of the model, NeMo downloads the file and saves it in its own cache folder. The list depends on the version of NeMo.
 
-The plugin does not check a downloaded file. If a download stops before the end, delete the file and start the plugin again.
+The plugin saves a file that it downloads in `~/.local/share/nemo_stt_models`. If `XDG_DATA_HOME` holds an absolute path, the folder is `$XDG_DATA_HOME/nemo_stt_models`. The file name is the last part of the address. If that file exists, the plugin does not download it again.
+
+The plugin does not check a file that it downloads. If such a download stops before the end, delete the file from that folder and start the plugin again.
 
 ---
 [Home](index.md) · [Next →](python.md)

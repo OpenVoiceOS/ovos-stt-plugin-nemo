@@ -102,9 +102,23 @@ check("sed command", "sed -n '/^MODEL2URL = {/,/^}/p' ovos_stt_plugin_nemo/__ini
 check("download folder", "/nemo_stt_models" in source and "nemo_stt_models" in models, True)
 
 # members and messages
+
+
+def signature(function):
+    """The arguments as a page writes them: names and defaults, without self and annotations."""
+    names = [a.arg for a in function.args.args]
+    defaults = [None] * (len(names) - len(function.args.defaults)) + [ast.unparse(d) for d in function.args.defaults]
+    return ", ".join(n if d is None else f"{n}={d}" for n, d in zip(names, defaults) if n not in ("self", "cls"))
+
+
+signatures = {n.name: signature(n) for n in engine.body if isinstance(n, ast.FunctionDef)}
 for member, _ in rows(python, "| Member | Result |"):
-    name = member.split("(")[0]
-    check(f"member {name} exists", name in methods or name == "transcribe", True)
+    name, _, args = member.partition("(")
+    if name == "transcribe":  # the base class in ovos-plugin-manager defines it
+        continue
+    check(f"member {name} exists", name in methods, True)
+    if args:
+        check(f"arguments of {name}", args.rstrip(")"), signatures.get(name))
 messages = []
 for node in ast.walk(engine):
     if isinstance(node, ast.JoinedStr):

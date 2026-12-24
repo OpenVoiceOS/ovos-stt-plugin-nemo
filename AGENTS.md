@@ -46,7 +46,7 @@ python3 docs/check_examples.py
 - The default English model transcribes the fixture as "what time is it in london".
 - The default Chinese and Polish models load with their own model classes.
 - `.github/workflows/license_check.yml` checks the licenses of the dependencies. Read the comments there before you add one.
-- A pull request targets `dev`. Use a conventional commit prefix, because the release workflows read it.
+- A pull request targets `dev`. Start its title with a conventional commit prefix such as `fix:`. `.github/workflows/conventional-label.yaml` sets the labels from the title, and the release workflow reads the labels.
 
 ## Traps
 

@@ -96,7 +96,7 @@ The [HiTZ/Aholab Basque speech-to-text model Conformer-CTC](https://huggingface.
 
 <img src="img_3.png"  width="128"/>
 
-> The Generalitat de Catalunya funded [projecte-aina/stt-ca-citrinet-512](https://huggingface.co/projecte-aina/stt-ca-citrinet-512) within the framework of [Projecte AINA](https://politiquesdigitals.gencat.cat/ca/economia/catalonia-ai/aina).
+> The Generalitat de Catalunya funded `projecte-aina/stt-ca-citrinet-512` within the framework of [Projecte AINA](https://politiquesdigitals.gencat.cat/ca/economia/catalonia-ai/aina).
 
 <img src="img_2.png"  width="64"/>
 

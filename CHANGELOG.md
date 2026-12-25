@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.7a2](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/tree/0.2.7a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/compare/0.2.7a1...0.2.7a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#49](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/pull/49) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.7a1](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/tree/0.2.7a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-nemo/compare/0.2.6a11...0.2.7a1)

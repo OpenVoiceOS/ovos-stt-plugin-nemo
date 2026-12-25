@@ -8,19 +8,19 @@ from ovos_plugin_manager.templates.stt import STT
 from ovos_utils import classproperty
 from ovos_utils.log import LOG
 from ovos_utils.xdg_utils import xdg_data_home
-from speech_recognition import AudioData
+from ovos_plugin_manager.utils.audio import AudioData, AudioFile
 
 PRETRAINED = [m.pretrained_model_name for m in nemo_asr.models.EncDecCTCModel.list_available_models()]
 LANG2MODEL = {
-    "en": "stt_en_quartznet15x5",
-    "es": "stt_es_quartznet15x5",
-    "ca": "stt-ca-citrinet-512",
-    "fr": "stt_fr_quartznet15x5",
-    "de": "stt_de_quartznet15x5",
-    "pl": "stt_pl_quartznet15x5",
-    "it": "stt_it_quartznet15x5",
-    "ru": "stt_ru_quartznet15x5",
-    "zh": 'stt_zh_citrinet_512',
+    "en": "stt_en_citrinet_512_gamma_0_25",
+    "es": "stt_es_citrinet_512_gamma_0_25",
+    "ca": "stt_ca_citrinet_512_gamma_0_25",
+    "fr": "stt_fr_citrinet_512_gamma_0_25",
+    "de": "stt_de_citrinet_512_gamma_0_25",
+    "pl": "stt_pl_fastconformer_hybrid_large_pc",
+    "it": "stt_it_citrinet_512_gamma_0_25",
+    "ru": "stt_ru_conformer_ctc_large",
+    "zh": "stt_zh_citrinet_1024_gamma_0_25",
     "nl": "stt_nl_citrinet_512_gamma_0_25",
     "uk": "stt_uk_citrinet_512_gamma_0_25",
     "pt": "stt_pt_citrinet_512_gamma_0_25",
@@ -63,7 +63,7 @@ MODEL2URL = {
     "stt_it_conformer_ctc_large": "https://huggingface.co/nvidia/stt_it_conformer_ctc_large/resolve/main/stt_it_conformer_ctc_large.nemo",
     "stt_fr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_fr_conformer_ctc_large/resolve/main/stt_fr_conformer_ctc_large.nemo",
     "stt_de_conformer_ctc_large": "https://huggingface.co/nvidia/stt_de_conformer_ctc_large/resolve/main/stt_de_conformer_ctc_large.nemo",
-    "stt_hr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_be_conformer_ctc_large/resolve/main/stt_hr_conformer_ctc_large.nemo",
+    "stt_hr_conformer_ctc_large": "https://huggingface.co/nvidia/stt_hr_conformer_ctc_large/resolve/main/stt_hr_conformer_ctc_large.nemo",
     "stt_be_conformer_ctc_large": "https://huggingface.co/nvidia/stt_be_conformer_ctc_large/resolve/main/stt_be_conformer_ctc_large.nemo",
     "stt_ru_conformer_ctc_large": "https://huggingface.co/nvidia/stt_ru_conformer_ctc_large/resolve/main/stt_ru_conformer_ctc_large.nemo",
     "stt_rw_conformer_ctc_large": "https://huggingface.co/nvidia/stt_rw_conformer_ctc_large/resolve/main/stt_rw_conformer_ctc_large.nemo",
@@ -113,9 +113,8 @@ class NemoSTT(STT):
                 model = self.download(model)
             elif not os.path.isfile(model):
                 raise FileNotFoundError(f"'model' file does not exist - {model}")
-            # the class used here doesnt matter, when restoring from file the correct one is loaded regardless
-            # no need to worry about EncDecRNNTBPEModel vs EncDecCTCModelBPE vs ....
-            self.asr_model = nemo_asr.models.EncDecCTCModelBPE.restore_from(model)
+            # NeMo takes the class that the file names, unless the calling class is a subclass of it
+            self.asr_model = nemo_asr.models.ASRModel.restore_from(model)
         else:
             self.asr_model = nemo_asr.models.EncDecCTCModel.from_pretrained(model_name=model)
 
